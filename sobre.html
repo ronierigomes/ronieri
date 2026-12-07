@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre mim — ronieri</title>
+  <meta
+    name="description"
+    content="Sobre Ronieri Gomes — Mestre em Design pela EBA/UFRJ e designer de mobilização e visual advocacy."
+  >
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='36' font-weight='400'%3Er%3C/text%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="sobre">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="mobile-header">
+    <a class="mobile-brand" href="index.html">ronieri</a>
+    <button
+      type="button"
+      class="mobile-toggle"
+      id="mobile-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+    </button>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
+    <div class="mobile-menu-primary">
+      <a class="nav-primary-link" href="index.html">Projetos</a>
+      <a class="nav-primary-link" href="sobre.html" aria-current="page">Sobre mim</a>
+      <a class="nav-primary-link" href="contato.html">Contato</a>
+    </div>
+    <div class="mobile-menu-projects" id="mobile-projects"></div>
+  </nav>
+
+  <div class="site-shell">
+    <aside class="sidebar" aria-label="Navegação lateral">
+      <a class="brand" href="index.html" id="sidebar-brand">ronieri</a>
+
+      <nav class="nav-primary" aria-label="Seções">
+        <a class="nav-primary-link" href="index.html">Projetos</a>
+        <a class="nav-primary-link" href="sobre.html" aria-current="page">Sobre mim</a>
+        <a class="nav-primary-link" href="contato.html">Contato</a>
+      </nav>
+
+      <nav class="nav-projects" id="sidebar-projects" aria-label="Lista de projetos"></nav>
+    </aside>
+
+    <main class="main-content" id="conteudo">
+      <div class="text-page-wrap">
+        <div class="about-column">
+          <h1 class="page-underlined-title">Sobre mim</h1>
+          <div class="about-bio" id="about-bio"></div>
+          <ul class="about-highlights" id="about-highlights"></ul>
+          <img
+            class="about-portrait"
+            id="about-photo"
+            src="assets/ronieri.png"
+            alt="Retrato de Ronieri Gomes"
+            width="176"
+            height="176"
+          >
+          <div>
+            <a class="about-cta-link" href="contato.html">Entrar em contato →</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <button type="button" class="back-to-top" id="back-to-top">↑ Voltar ao topo</button>
+        <span class="footer-credit" id="footer-credit">ronieri · Rio de Janeiro, RJ</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,948 @@
+/* ==========================================================================
+   PORTFÓLIO RONIERI — MINIMALISMO DE GALERIA
+   ========================================================================== */
+
+:root {
+  --bg: #FFFFFF;
+  --ink: #1A1A1A;
+  --ink-nav: #757575;
+  --ink-body: #555555;
+  --ink-muted: #8A8A8A;
+  --ink-faint: #B5B5B5;
+  --border: #E5E5E5;
+  --border-subtle: #ECECEC;
+  --border-btn: #DCDCDC;
+  --accent: #D63E26;
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition: 260ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 300;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* ==========================================================================
+   CABEÇALHO MOBILE (< 840px)
+   ========================================================================== */
+.mobile-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84px;
+  padding-inline: 1.25rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-brand {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  color: var(--ink);
+}
+
+.mobile-brand::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 0.14rem;
+  transform: translateY(-1px);
+}
+
+.mobile-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu.is-open {
+  display: flex;
+}
+
+.mobile-menu-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.mobile-menu-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   SHELL ASSIMÉTRICO 25% / 75%
+   ========================================================================== */
+.site-shell {
+  display: block;
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: none;
+  background: var(--bg);
+}
+
+.main-content {
+  min-width: 0;
+  overflow-x: clip;
+  background: var(--bg);
+}
+
+@media (min-width: 840px) {
+  .mobile-header,
+  .mobile-menu {
+    display: none !important;
+  }
+
+  .site-shell {
+    display: grid;
+    grid-template-columns: minmax(240px, 25%) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    display: block;
+    padding: 56px clamp(1.75rem, 4.5vw, 4rem) 3.5rem;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  margin-bottom: 4.5rem;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: lowercase;
+  color: var(--ink);
+}
+
+.brand::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 0.15rem;
+  transform: translateY(-1px);
+}
+
+.nav-primary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 2.75rem;
+}
+
+.nav-primary-link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 2.35;
+  color: var(--ink-nav);
+  transition: color var(--transition);
+}
+
+.nav-primary-link:hover,
+.nav-primary-link[aria-current="page"] {
+  color: var(--ink);
+}
+
+.nav-projects {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nav-project-link {
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 2.15;
+  color: var(--ink-muted);
+  transition: color var(--transition);
+}
+
+.nav-project-link:hover,
+.nav-project-link[aria-current="page"],
+.nav-project-link.is-synced {
+  color: var(--ink);
+}
+
+.nav-project-link[aria-current="page"] {
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   HOME — FRASE COMPACTA + GRADE QUADRADA 2x2 COM HOVER ESCURO
+   ========================================================================== */
+.home-intro {
+  padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--bg);
+}
+
+.home-tagline {
+  margin: 0;
+  max-width: 44ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.05vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+}
+
+.gallery-home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+@media (min-width: 640px) {
+  .gallery-home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #F4F4F4;
+}
+
+.tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease, opacity 320ms ease;
+}
+
+.tile-img-hover {
+  opacity: 0;
+}
+
+.home-tile:hover .tile-img-hover,
+.home-tile:focus-visible .tile-img-hover {
+  opacity: 1;
+}
+
+.home-tile:hover .tile-img,
+.home-tile:focus-visible .tile-img {
+  transform: scale(1.03);
+}
+
+.tile-caption {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 1.5rem;
+  background: rgba(17, 17, 16, 0.56);
+  color: #FFFFFF;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.home-tile:hover .tile-caption,
+.home-tile:focus-visible .tile-caption {
+  opacity: 1;
+}
+
+.tile-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  transform: translateY(6px);
+  transition: transform 280ms ease;
+}
+
+.tile-meta {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+  transform: translateY(6px);
+  transition: transform 280ms ease;
+}
+
+.home-tile:hover .tile-title,
+.home-tile:focus-visible .tile-title,
+.home-tile:hover .tile-meta,
+.home-tile:focus-visible .tile-meta {
+  transform: translateY(0);
+}
+
+@media (hover: none), (max-width: 839px) {
+  .tile-caption {
+    inset: auto 0 0 0;
+    align-items: flex-start;
+    justify-content: flex-end;
+    text-align: left;
+    padding: 2.75rem 1.25rem 1rem;
+    background: linear-gradient(to top, rgba(16, 16, 16, 0.68) 0%, rgba(16, 16, 16, 0) 100%);
+    opacity: 1;
+  }
+
+  .tile-title,
+  .tile-meta {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   PÁGINA DE PROJETO (projeto.html)
+   ========================================================================== */
+.case-intro {
+  max-width: 780px;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.25rem);
+}
+
+.case-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.case-meta-line {
+  margin: 0 0 2rem;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.case-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.case-section-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.case-section p {
+  margin: 0 0 0.85rem;
+  font-size: 0.9625rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+.case-section p:last-child {
+  margin-bottom: 0;
+}
+
+.case-credits {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.case-credits-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.case-credits-list li {
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.case-credits-list strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.case-external {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.15rem;
+  transition: opacity var(--transition);
+}
+
+.case-external:hover {
+  opacity: 0.6;
+}
+
+/* Empilhamento vertical de imagens em largura total (gap de 6px) */
+.case-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stack-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #F6F6F6;
+  cursor: zoom-in;
+}
+
+.stack-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Catálogo editorial (Publicações) */
+.pub-showcase {
+  max-width: 960px;
+  padding: 0 clamp(1.25rem, 5vw, 4.5rem) 2.5rem;
+}
+
+.pub-heading {
+  margin: 0 0 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pub-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pub-cover-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.pub-cover-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 380ms ease;
+}
+
+.pub-cover-btn:hover img {
+  transform: scale(1.012);
+}
+
+.pub-info {
+  max-width: 68ch;
+  min-width: 0;
+}
+
+.pub-title {
+  margin: 0 0 0.75rem;
+}
+
+.pub-title-link {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #D4D4D4;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color var(--transition), opacity var(--transition);
+}
+
+.pub-title-link:hover {
+  text-decoration-color: var(--ink);
+}
+
+.pub-arrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--ink-muted);
+  transition: transform var(--transition), color var(--transition);
+}
+
+.pub-title-link:hover .pub-arrow {
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}
+
+.pub-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-body);
+}
+
+/* Paginação minimalista do projeto */
+.case-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.5rem clamp(1.25rem, 5vw, 4.5rem) 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.case-page-link {
+  padding: 0.4rem 0;
+  transition: color var(--transition);
+}
+
+.case-page-link:hover {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SOBRE MIM (sobre.html) E CONTATO (contato.html)
+   ========================================================================== */
+.text-page-wrap {
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem) 3rem;
+}
+
+@media (min-width: 840px) {
+  .text-page-wrap {
+    padding-top: clamp(4.5rem, 11vw, 9.5rem);
+  }
+}
+
+.about-column {
+  max-width: 600px;
+}
+
+.page-underlined-title {
+  margin: 0 0 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.about-bio p {
+  margin: 0 0 1.35rem;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--ink-body);
+}
+
+.about-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.about-highlights {
+  margin: 2.25rem 0 0;
+  padding: 1.75rem 0 0;
+  border-top: 1px solid var(--border-subtle);
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.about-highlights li {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-body);
+}
+
+.about-highlights strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-portrait {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 2.75rem;
+  background: #F4F4F4;
+}
+
+.about-cta-link {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.15rem;
+  transition: opacity var(--transition);
+}
+
+.about-cta-link:hover {
+  opacity: 0.6;
+}
+
+/* Contato (estilo limpo inspirado em /about-1) */
+.contact-column {
+  max-width: 540px;
+}
+
+.contact-lead {
+  margin: 0 0 1.75rem;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+.contact-email-link {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border-btn);
+  padding-bottom: 0.25rem;
+  overflow-wrap: anywhere;
+  transition: border-color var(--transition);
+}
+
+.contact-email-link:hover {
+  border-color: var(--ink);
+}
+
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.btn-minimal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.35rem;
+  border: 1px solid var(--border-btn);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 400;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.btn-minimal:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-minimal.is-copied {
+  border-color: #236B43;
+  color: #1B5434;
+}
+
+.contact-location {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   RODAPÉ MINIMALISTA
+   ========================================================================== */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3.75rem 1.5rem 3.5rem;
+  text-align: center;
+}
+
+.back-to-top {
+  border: none;
+  background: transparent;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  transition: color var(--transition);
+}
+
+.back-to-top:hover {
+  color: var(--ink);
+}
+
+.footer-credit {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+}
+
+/* ==========================================================================
+   LIGHTBOX MINIMALISTA
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(20, 20, 20, 0.94);
+  color: #FFFFFF;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  z-index: 10;
+}
+
+.lightbox-counter {
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 20, 20, 0.65);
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.lightbox-btn:hover {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lightbox-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  max-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 0.5rem;
+}
+
+.lightbox-next {
+  right: 0.5rem;
+}
+
+.lightbox-caption {
+  margin: 0.9rem 0 0;
+  max-width: 68ch;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ==========================================================================
+   ACESSIBILIDADE — REDUÇÃO DE MOVIMENTO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
